@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rayna's Volleyball World</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:#f7f9fc;color:#333;}
+header{background:linear-gradient(135deg,#ff6bb5,#8a5cff);color:white;text-align:center;padding:40px;}
+nav{margin-top:20px;}
+nav button{background:white;color:#8a5cff;border:none;padding:12px 20px;margin:5px;border-radius:25px;font-weight:bold;cursor:pointer;}
+.section{display:none;max-width:1000px;margin:30px auto;padding:25px;background:white;border-radius:15px;box-shadow:0 4px 12px rgba(0,0,0,.1);}
+.active{display:block;}
+.card,.photo{background:#fafafa;margin:15px 0;padding:20px;border-radius:10px;}
+button.action{background:#8a5cff;color:white;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.photo img{width:100%;height:250px;object-fit:cover;border-radius:10px;margin-bottom:10px;}
+.dark-mode{background:#111;color:white;}
+.dark-mode .section,.dark-mode .card,.dark-mode .photo{background:#222;color:white;}
+footer{text-align:center;padding:20px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏐 Rayna's Volleyball World</h1>
+<p>High School Student • Volleyball Player • Programmer • Sneaker Enthusiast</p>
+<nav>
+<button onclick="showSection('home')">🏠 Home</button>
+<button onclick="showSection('about')">👤 About</button>
+<button onclick="showSection('resume')">📄 Resume</button>
+<button onclick="showSection('projects')">💻 Projects</button>
+<button onclick="showSection('photos')">📸 Photos</button>
+<button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+</nav>
+</header>
+
+<div id="home" class="section active">
+<h2>Welcome!</h2>
+<p>Hi! I'm Rayna. Welcome to my volleyball and coding portfolio website.</p>
+<div class="card"><h3>🏐 Volleyball</h3><p>Varsity volleyball player and former student assistant coach.</p></div>
+<div class="card"><h3>🎓 Academics</h3><p>Maintaining a 4.0 GPA while taking challenging classes.</p></div>
+<div class="card"><h3>💻 Coding</h3><p>Learning Python and building projects through CMU CS Academy.</p></div>
+<button class="action" onclick="randomFavorite()">🎲 Show Random Favorite</button>
+<p id="favorite"></p>
+</div>
+
+<div id="about" class="section">
+<h2>About Me</h2>
+<p>I'm Rayna, a high school student who loves volleyball, coding, dogs, spicy food, and Jordan sneakers.</p>
+<ul>
+<li>🏐 Volleyball Player</li>
+<li>💻 Coding Enthusiast</li>
+<li>🐶 Dog Lover</li>
+<li>🌶️ Spicy Food Fan</li>
+<li>👟 Jordan Sneaker Enthusiast</li>
+<li>🎓 4.0 GPA</li>
+</ul>
+</div>
+
+<div id="resume" class="section">
+<h2>Resume Highlights</h2>
+<div class="card"><h3>Education</h3><p>Brooke Charter High School<br>AP Computer Science Principles<br>AP World History<br>4.0 GPA</p></div>
+<div class="card"><h3>Awards</h3><p>MVP Award<br>Star Student Award<br>Honor Roll</p></div>
+<div class="card"><h3>Experience</h3><p>Python Training Experience<br>Student Assistant Volleyball Coach</p></div>
+</div>
+
+<div id="projects" class="section">
+<h2>Projects Portfolio</h2>
+<div class="card">
+<h3>🎄 Christmas Animation Project</h3>
+<p>Holiday-themed CMU CS Academy project.</p>
+<button class="action" onclick="window.open('https://academy.cs.cmu.edu/ide#43468971')">View Project</button>
+</div>
+<div class="card">
+<h3>🧮 Calculator Project</h3>
+<p>Calculator application for mathematical operations.</p>
+<button class="action" onclick="window.open('https://academy.cs.cmu.edu/ide#41217760')">View Project</button>
+</div>
+<div class="card">
+<h3>🌍 World Population Calculator</h3>
+<p>Calculates and compares populations of countries around the world.</p>
+<button class="action" onclick="window.open('https://academy.cs.cmu.edu/ide#42945679')">Explore Population Project</button>
+</div>
+</div>
+
+<div id="photos" class="section">
+<h2>Photo Gallery</h2>
+<div class="gallery">
+<div class="photo"><img src="IMG_5652(2).jpeg"><h3>🎂 Birthday Memory</h3></div>
+<div class="photo"><img src="IMG_3261(1).jpeg"><h3>🐶 Me & My Dog</h3></div>
+<div class="photo"><img src="mydog(1).jpg"><h3>🎾 My Dog Playing</h3></div>
+<div class="photo"><h3>🏐 Volleyball</h3><p>Game day memories and practice sessions.</p></div>
+<div class="photo"><h3>👟 Jordan Sneakers</h3><p>Favorite Air Jordan styles.</p></div>
+<div class="photo"><h3>💻 Coding</h3><p>Programming projects and learning.</p></div>
+<div class="photo"><h3>☀️ Summer</h3><p>Sunshine and summer activities.</p></div>
+</div>
+</div>
+
+<footer>© 2026 Rayna's Volleyball World</footer>
+
+<script>
+function showSection(id){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+function toggleDarkMode(){document.body.classList.toggle('dark-mode');}
+function randomFavorite(){
+ const f=['🏐 Volleyball','👟 Jordan Sneakers','💻 Coding','🐶 Dogs','🌶️ Spicy Food','☀️ Summer'];
+ document.getElementById('favorite').innerText='My random favorite is: '+f[Math.floor(Math.random()*f.length)];
+}
+</script>
+</body>
+</html>
